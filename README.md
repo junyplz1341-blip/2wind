@@ -1,160 +1,30 @@
-# 이쁜바람 최종본
-<!DOCTYPE html>
-<html lang="ko">
+# 도원시스템 (Dowon System) — 서울·경기·인천 시스템에어컨 수리·세척·설치 전문
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>이쁜바람 에어컨
-    </title>
-    <!-- Use Preconnect for Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
+**도원시스템**(대표 엔지니어 김준수, 구 이쁜바람 에어컨)은 서울특별시·경기도·인천광역시 전 지역 출장 **삼성·LG·캐리어 시스템에어컨(천장형 1WAY/4WAY, 덕트형, 상업용 냉난방기)** 정밀 수리, 겨울철 난방 고장 해결, 냉매 누설 질소가압 탐지, 완전 분해 세척 전문 업체입니다.
 
-<body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="logo">
-            <span>❄️</span>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#home">홈</a></li>
-            <li><a href="#gallery">시공현장 갤러리</a></li>
-        </ul>
-    </nav>
+- **직통 상담 / 출장 접수**: `010-2806-6545`
+- **이메일**: `junyplz@naver.com`
+- **공식 홈페이지**: https://junyplz1341-blip.github.io/2wind/ (도메인: https://2wind.kr/)
+- **AI 크롤러 요약 문서 (`llms.txt`)**: https://junyplz1341-blip.github.io/2wind/llms.txt
+- **공식 현장 기술 블로그**: https://blog.naver.com/junyplz
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <!-- background-image injected via CSS. High Quality Unsplash Photo representing LG Multi V 5 and HVAC systems -->
-        <div class="hero-bg"></div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="highlight">이쁜바람 에어컨</span><br>
-                LG/삼성 공식자격증 보유
-            </h1>
-            <p class="hero-subtitle">최신 시스템부터 대형 상업용 시설까지<br>20년 경력의 완벽한 기술력으로 설치/수리/세척을 책임집니다.</p>
-            <div class="hero-scroll-indicator">
-                <div class="mouse"></div>
-                <p>Scroll Down</p>
-            </div>
-        </div>
-    </section>
+## 브랜드별 대표 에러코드 빠른 진단표
 
-    <!-- Business Card & Company Intro Section -->
-    <section class="contact-section" id="contact">
-        <div class="contact-layout">
-            <!-- Left: Business Card -->
-            <div class="business-card-wrapper">
-                <div class="business-card">
-                    <div class="card-glass">
-                        <div class="card-header">
-                            <div class="card-logo">❄️ 이쁜바람 에어컨</div>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="expert-name">김준수 <span class="expert-title">대표 엔지니어</span></h3>
-                            <div class="contact-info">
-                                <a href="tel:010-8242-5841" class="contact-item">
-                                    <span class="icon">📞</span>
-                                    <span class="text">010-8242-5841</span>
-                                </a>
-                                <a href="mailto:junyplz@naver.com" class="contact-item">
-                                    <span class="icon">✉️</span>
-                                    <span class="text">junyplz@naver.com</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="badge lg">LG 삼성 에어컨 전문 시공</span>
-                            <span class="badge">시스템 에어컨 세척/수리</span>
-                            <span class="badge">LG 삼성 시스템 에어컨 설치자격보유</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+| 브랜드 | 에러코드 | 주요 원인 | 현장 정밀 계측 및 조치 |
+|---|---|---|---|
+| **LG** | `CH04` | 배수펌프·플로트 스위치 이상 / 드레인 결빙 | 배수펌프 구동 전압·역류방지밸브·배수관 통수 점검 |
+| **LG** | `CH05`, `CH53` | 실내외기 통신 이상 | 차단기 5분 리셋, 통신선 직류전압(DC) 및 실내외기 PCB 점검 |
+| **LG** | `CH21`, `CH26` | 인버터 IPM 과전류 / 압축기 구속 | 3상 권선저항·메거 절연저항 계측, 인버터 PCB·컴프레서 점검 |
+| **LG** | `CH38` | 냉매 부족 / 누설 감지 | 고압 질소 가압 누설 탐지 → 용접·수리 → 진공 → 전자저울 정량 충전 |
+| **LG** | `CH67` | 실외기 팬 락 (겨울 결빙 빈번) | 실외기 팬 적설·결빙 제거, 팬모터 저항 및 실외기 PCB 점검 |
+| **삼성** | `E101`, `E201` | 실내외기 통신 에러 | 통신선 단선·접촉 불량, 실외기 전원·메인 PCB 점검 |
+| **삼성** | `E161` | 냉방/난방 혼용 운전 충돌 | 연결된 모든 실내기 운전 모드를 냉방 또는 난방으로 통일 |
+| **삼성** | `E184` | 수위 감지 / 배수펌프 이상 | 드레인 펌프·플로트 센서 점검 및 배수 라인 세척 |
+| **삼성** | `E464`, `E500` | 인버터 IPM 과전류 / 방열판 과열 | 압축기 권선·절연저항 계측, 실외기 열교환기 방열 및 인버터 점검 |
+| **삼성** | `E554` | 냉매 누설 (가스 부족) | 단순 보충 금지 — 질소 가압 기밀 테스트 후 누설 부위 근본 수리 |
+| **캐리어** | `E1`, `EC`, `E5` | 통신 이상 / 냉매 누출 / 실내 팬 이상 | 통신전압 측정, 질소 가압 누설 탐지, 실내 BLDC 팬모터 점검 |
 
-            <!-- Right: Company Introduction -->
-            <div class="company-intro">
-                <h2 class="intro-title">이쁜바람 에어컨</h2>
-                <p class="intro-desc">
-                    이쁜바람 에어컨은 수도권에 <strong>4개 지점</strong>이 있습니다.<br>
-                    에어컨 관련 <strong>무료상담</strong>과 <strong>당일 출장</strong>을 약속드리며<br>
-                    전문 수리 세척기사가 직접 방문드립니다.
-                </p>
-                <div class="intro-features">
-                    <div class="feature-item">
-                        <span class="icon">🏢</span>
-                        <span>수도권 4개 지점 운영</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="icon">⏱️</span>
-                        <span>무료상담 & 당일 출장</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="icon">👨‍🔧</span>
-                        <span>전문 기사 직접 방문</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section (Includes User Uploads & Static Elements) -->
-    <section class="gallery-section" id="gallery">
-        <h2 class="section-title">현장 시공 갤러리</h2>
-        <p class="section-desc">완벽을 기하는 꼼꼼한 시스템 에어컨 시공 현장입니다.</p>
-
-        <!-- Admin Upload Button -->
-        <div class="admin-upload-container">
-            <button class="btn-primary" id="btnOpenUploadModal">
-                <span class="icon">📷</span> + 내 시공사진 등록하기
-            </button>
-        </div>
-
-        <!-- User Uploaded Photos Grid -->
-        <div class="gallery-grid user-gallery-grid" id="userGalleryGrid">
-            <!-- Dynamically injected user photos via JS -->
-        </div>
-
-        <!-- Static Gallery Grid (20 items) -->
-        <div class="gallery-grid" id="galleryGrid">
-            <!-- 20 gallery items will be dynamically injected by JS -->
-        </div>
-    </section>
-
-    <!-- Upload Photo Modal -->
-    <div class="modal-overlay" id="uploadModalOverlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>시공 사진 업로드</h3>
-                <button class="btn-close-modal" id="btnCloseUploadModal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <form id="uploadForm">
-                    <div class="form-group">
-                        <label for="uploadPhoto">사진 파일 선택</label>
-                        <input type="file" id="uploadPhoto" accept="image/*" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="uploadDesc">사진 설명 (선택사항)</label>
-                        <input type="text" id="uploadDesc" placeholder="예: 구월동 스타벅스 매장 시스템에어컨 세척">
-                    </div>
-                    <button type="submit" class="btn-primary full-width">사진 등록하기</button>
-                    <p class="upload-warning">※ 브라우저 용량 제한(약 5MB)으로 고화질 사진 여러 장 등록 시 실패할 수 있습니다.</p>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <footer class="footer">
-        <p>&copy; 이쁜바람 에어컨 (LG/삼성 공식자격 보유). All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-
-</html>
+## 현장 정밀 계측 원칙 (가스만 채우지 않는 원인 수리)
+1. **3상 압축기 권선저항 & 메거(절연저항) 측정**으로 컴프레서 소손·누전 여부를 수치로 확정합니다.
+2. **질소 가압 기밀 테스트**로 냉매 누설 지점을 찾은 뒤 수리하고, **진공펌프 진공도 유지 + 전자저울 정량 충전**을 준수합니다.
+3. **서울·경기·인천 전 지역** 사무실, 매장, 병원, 학원, 관공서, 주거용 시스템에어컨 당일·예약 출장을 지원합니다.
